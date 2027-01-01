@@ -7,7 +7,7 @@ Autonomous Agent Design home work and tasks
 .env.example        ключі: скопіювати у .env
 requirements.txt    спільні залежності
 .vscode/            запуск, дебаг і налаштування редактора
-HM3/, HM4/          домашні завдання, у кожного свій README
+HM1/ ... HM4/       домашні завдання, у кожного свій README
 ```
 
 ## Запуск

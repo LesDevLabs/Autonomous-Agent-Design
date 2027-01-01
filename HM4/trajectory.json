@@ -1,0 +1,237 @@
+[
+  {
+    "query": "Що вище: Еверест чи K2, і на скільки метрів?",
+    "answer": "Еверест вищий за K2 на **238 метрів**: 8849 м проти 8611 м.",
+    "stop_reason": null,
+    "steps": [
+      {
+        "step": 1,
+        "node": "agent",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "Everest"
+            }
+          },
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "K2"
+            }
+          }
+        ],
+        "timestamp": "2027-01-01T12:25:29.893492+00:00"
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "output": "{\"status\": \"ok\", \"data\": {\"mountain\": \"Everest\", \"height_m\": 8849}}",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:29.898255+00:00"
+      },
+      {
+        "step": 3,
+        "node": "tools",
+        "output": "{\"status\": \"ok\", \"data\": {\"mountain\": \"K2\", \"height_m\": 8611}}",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:29.898264+00:00"
+      },
+      {
+        "step": 4,
+        "node": "agent",
+        "output": "Еверест вищий за K2 на **238 метрів**: 8849 м проти 8611 м.",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:32.595941+00:00"
+      }
+    ]
+  },
+  {
+    "query": "Чим відома Говерла і де вона знаходиться?",
+    "answer": "Говерла відома як найвища гора України. Вона розташована в хребті Чорногора Українських Карпат, на межі Івано-Франківської та Закарпатської областей.",
+    "stop_reason": null,
+    "steps": [
+      {
+        "step": 1,
+        "node": "agent",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "Hoverla what is it famous for and where is it located"
+            }
+          }
+        ],
+        "timestamp": "2027-01-01T12:25:35.267877+00:00"
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "output": "{\"status\": \"ok\", \"data\": [\"Hoverla is the highest mountain in Ukraine. It is in the Chornohora ridge of the Ukrainian Carpathians, on the border of Ivano-Frankivsk and Zakarpattia regions.\", \"Berlin is the capital of Germany and lies on the Spree River. The Brandenburg Gate is its best-known landmark.\", \"Warsaw is the capital of Poland and lies on the Vistula River. Its Old Town was destroyed in World War II, rebuilt, and listed as a UNESCO World Heritage site.\"]}",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:35.981712+00:00"
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "output": "Говерла відома як найвища гора України. Вона розташована в хребті Чорногора Українських Карпат, на межі Івано-Франківської та Закарпатської областей.",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:37.098515+00:00"
+      }
+    ]
+  },
+  {
+    "query": "Яка висота Говерли?",
+    "answer": "Висота Говерли — **2061 м** над рівнем моря.",
+    "stop_reason": null,
+    "steps": [
+      {
+        "step": 1,
+        "node": "agent",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "Hoverla"
+            }
+          }
+        ],
+        "timestamp": "2027-01-01T12:25:38.001071+00:00"
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "output": "{\"status\": \"ok\", \"data\": {\"mountain\": \"Hoverla\", \"height_m\": 2061}}",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:38.003999+00:00"
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "output": "Висота Говерли — **2061 м** над рівнем моря.",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:38.902175+00:00"
+      }
+    ]
+  },
+  {
+    "query": "Що вище: Еверест чи K2? Хто першим піднявся на вищу з них?",
+    "answer": "Вище **Еверест** — 8849 м, тоді як K2 — 8611 м.\n\nПершими на вищу гору, Еверест, піднялися **Едмунд Гілларі та Тенцінг Норгей** у 1953 році.",
+    "stop_reason": null,
+    "steps": [
+      {
+        "step": 1,
+        "node": "agent",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "Everest"
+            }
+          },
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "K2"
+            }
+          },
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "first ascent of Everest and climbers"
+            }
+          }
+        ],
+        "timestamp": "2027-01-01T12:25:40.528819+00:00"
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "output": "{\"status\": \"ok\", \"data\": {\"mountain\": \"Everest\", \"height_m\": 8849}}",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:40.675453+00:00"
+      },
+      {
+        "step": 3,
+        "node": "tools",
+        "output": "{\"status\": \"ok\", \"data\": {\"mountain\": \"K2\", \"height_m\": 8611}}",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:40.675457+00:00"
+      },
+      {
+        "step": 4,
+        "node": "tools",
+        "output": "{\"status\": \"ok\", \"data\": [\"Everest is the highest mountain on Earth, in the Himalayas on the border of Nepal and China. Edmund Hillary and Tenzing Norgay made the first ascent in 1953.\", \"K2 is the second-highest mountain on Earth, in the Karakoram range on the border of Pakistan and China. An Italian expedition made the first ascent in 1954.\", \"Hoverla is the highest mountain in Ukraine. It is in the Chornohora ridge of the Ukrainian Carpathians, on the border of Ivano-Frankivsk and Zakarpattia regions.\"]}",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:40.675460+00:00"
+      },
+      {
+        "step": 5,
+        "node": "agent",
+        "output": "Вище **Еверест** — 8849 м, тоді як K2 — 8611 м.\n\nПершими на вищу гору, Еверест, піднялися **Едмунд Гілларі та Тенцінг Норгей** у 1953 році.",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:41.882971+00:00"
+      }
+    ]
+  },
+  {
+    "query": "Хто і коли першим піднявся на Кіліманджаро?",
+    "answer": "Першими задокументовано піднялися на Кіліманджаро німецький географ **Ганс Маєр** та австрійський альпініст **Людвіг Пуртшеллер** у **1889 році**. Їм допомагав місцевий провідник Йогане Лауво.",
+    "stop_reason": null,
+    "steps": [
+      {
+        "step": 1,
+        "node": "agent",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "first ascent of Mount Kilimanjaro who and when"
+            }
+          }
+        ],
+        "timestamp": "2027-01-01T12:25:43.123990+00:00"
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "output": "{\"status\": \"ok\", \"data\": [\"K2 is the second-highest mountain on Earth, in the Karakoram range on the border of Pakistan and China. An Italian expedition made the first ascent in 1954.\", \"Everest is the highest mountain on Earth, in the Himalayas on the border of Nepal and China. Edmund Hillary and Tenzing Norgay made the first ascent in 1953.\", \"Elbrus is a dormant volcano in the Caucasus Mountains in Russia. It is often named the highest mountain in Europe.\"]}",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:43.268854+00:00"
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "output": "",
+        "tool_calls": [
+          {
+            "name": "web_search",
+            "args": {
+              "query": "Mount Kilimanjaro first ascent Hans Meyer Ludwig Purtscheller 1889"
+            }
+          }
+        ],
+        "timestamp": "2027-01-01T12:25:45.170642+00:00"
+      },
+      {
+        "step": 4,
+        "node": "tools",
+        "output": "{\"status\": \"ok\", \"data\": [{\"title\": \"Hans Meyer (geographer) - Wikipedia\", \"href\": \"https://en.wikipedia.org/wiki/Hans_Meyer_(geographer)\", \"body\": \"In 1889 Meyer returned to Kilimanjaro with the celebrated Austrian mountaineer Ludwig Purtscheller and Yohane Lauwo, a Chagga guide for a third attempt. [1] Their climbing team included two local headmen, nine porters, a cook, and a guide.\"}, {\"title\": \"Ludwig Purtscheller - Wikipedia\", \"href\": \"https://en.wikipedia.org/wiki/Ludwig_Purtscheller\", \"body\": \"He is best known as the first European to ascend Kilimanjaro in 1889, together with the German mountaineer Hans Meyer. After a descent of the Aiguille du Dru with G. Löwenbach and Jakob Oberhollenzer on 25 August 1899, an ice axe broke and the rope team fell into a bergschrund.\"}, {\"title\": \"First Ascent of Mount Kilimanjaro: Hans Meyer in 1889\", \"href\": \"https://kiliquests.com/blog/first-ascent-of-mount-kilimanjaro-hans-meyer-in-1889/\", \"body\": \"Hans Meyer was a German geographer, explorer, and professor who became famous for his role in the first recorded successful ascent of Mount Kilimanjaro in 1889. He reached the summit with Austrian mountaineer Ludwig Purtscheller, supported by local guides, porters, and expedition crew.\"}]}",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:47.528239+00:00"
+      },
+      {
+        "step": 5,
+        "node": "agent",
+        "output": "Першими задокументовано піднялися на Кіліманджаро німецький географ **Ганс Маєр** та австрійський альпініст **Людвіг Пуртшеллер** у **1889 році**. Їм допомагав місцевий провідник Йогане Лауво.",
+        "tool_calls": [],
+        "timestamp": "2027-01-01T12:25:48.828265+00:00"
+      }
+    ]
+  }
+]
