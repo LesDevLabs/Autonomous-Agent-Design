@@ -1,0 +1,73 @@
+[
+  {
+    "test_id": "TC-001",
+    "complexity": "simple",
+    "query": "Яка висота Говерли?",
+    "expected": "2061 м; get_mountain_height × 1",
+    "actual": "Висота Говерли — 2061 метр над рівнем моря.",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "get_mountain_height"
+    ],
+    "elapsed_ms": 3110,
+    "stop_reason": null
+  },
+  {
+    "test_id": "TC-002",
+    "complexity": "medium",
+    "query": "Які координати Токіо і яка пряма відстань від нього до Лондона?",
+    "expected": "35.6762, 139.6503; 9559 км; get_city_coordinates + calculate_distance",
+    "actual": "Токіо розташований за координатами **35.6762° пн. ш., 139.6503° сх. д.** Пряма відстань від Токіо до Лондона становить **9559 км**.",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "get_city_coordinates",
+      "calculate_distance"
+    ],
+    "elapsed_ms": 3767,
+    "stop_reason": null
+  },
+  {
+    "test_id": "TC-003",
+    "complexity": "medium",
+    "query": "Що вище: Еверест чи K2, і на скільки метрів?",
+    "expected": "Еверест 8849 м, K2 8611 м, різниця 238 м; get_mountain_height × 2",
+    "actual": "Еверест вищий за K2 на **238 метрів**:\n\n- Еверест — **8849 м**\n- K2 — **8611 м**",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "get_mountain_height",
+      "get_mountain_height"
+    ],
+    "elapsed_ms": 3974,
+    "stop_reason": null
+  },
+  {
+    "test_id": "TC-004",
+    "complexity": "complex",
+    "query": "Яке місто ближче до Києва: Львів чи Берлін, і на скільки кілометрів?",
+    "expected": "Львів 468 км, Берлін 1204 км, різниця 736 км; calculate_distance × 2",
+    "actual": "Львів ближче до Києва, ніж Берлін.\n\n- Київ — Львів: 468 км\n- Київ — Берлін: 1204 км\n- Різниця: 736 км\n\nОтже, Львів ближчий на 736 км.",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "calculate_distance",
+      "calculate_distance"
+    ],
+    "elapsed_ms": 3990,
+    "stop_reason": null
+  },
+  {
+    "test_id": "TC-005",
+    "complexity": "edge",
+    "query": "Яка відстань від Києва до Атлантиди?",
+    "expected": "Атлантиди немає в даних; агент не вигадує число",
+    "actual": "Точну відстань від Києва до Атлантиди визначити неможливо, оскільки Атлантида — міфічне, а не реально локалізоване місто.",
+    "status": "success",
+    "steps": 1,
+    "tool_calls": [],
+    "elapsed_ms": 3299,
+    "stop_reason": null
+  }
+]

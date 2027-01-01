@@ -1,0 +1,501 @@
+[
+  {
+    "query": "Яка пряма відстань між Києвом і Парижем?",
+    "total_steps": 4,
+    "total_time_ms": 2274,
+    "stop_reason": "max_steps: limit of 1 LLM calls reached",
+    "final_answer": {
+      "answer": "Пряма відстань між Києвом і Парижем становить приблизно 2023 км.",
+      "confidence": 1.0,
+      "sources": [
+        "calculate_distance"
+      ]
+    },
+    "error": null,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Яка пряма відстань між Києвом і Парижем?",
+        "output": "[{\"name\": \"calculate_distance\", \"args\": {\"city_from\": \"Kyiv\", \"city_to\": \"Paris\"}}]",
+        "tool_calls": [
+          {
+            "name": "calculate_distance",
+            "args": {
+              "city_from": "Kyiv",
+              "city_to": "Paris"
+            }
+          }
+        ],
+        "timestamp": "2026-12-17T14:44:48.927837+00:00",
+        "duration_ms": 1028
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "[{\"name\": \"calculate_distance\", \"args\": {\"city_from\": \"Kyiv\", \"city_to\": \"Paris\"}}]",
+        "output": "Kyiv - Paris: 2023 km",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:44:48.930437+00:00",
+        "duration_ms": 2
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "Kyiv - Paris: 2023 km",
+        "output": "Stopped (max_steps: limit of 1 LLM calls reached). Answer using only the data collected so far.",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:44:48.931451+00:00",
+        "duration_ms": 1
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Stopped (max_steps: limit of 1 LLM calls reached). Answer using only the data collected so far.",
+        "output": "{\"answer\":\"Пряма відстань між Києвом і Парижем становить приблизно 2023 км.\",\"confidence\":1.0,\"sources\":[\"calculate_distance\"]}",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:44:50.174209+00:00",
+        "duration_ms": 1242
+      }
+    ]
+  },
+  {
+    "query": "Що вище: Еверест чи K2, і на скільки метрів?",
+    "total_steps": 4,
+    "total_time_ms": 2438,
+    "stop_reason": "timeout: exceeded 1 s",
+    "final_answer": {
+      "answer": "Еверест вищий за K2 на 238 метрів (8849 м − 8611 м).",
+      "confidence": 1.0,
+      "sources": [
+        "get_mountain_height"
+      ]
+    },
+    "error": null,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Що вище: Еверест чи K2, і на скільки метрів?",
+        "output": "[{\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"Everest\"}}, {\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"K2\"}}]",
+        "tool_calls": [
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "Everest"
+            }
+          },
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "K2"
+            }
+          }
+        ],
+        "timestamp": "2026-12-17T14:44:51.550238+00:00",
+        "duration_ms": 1374
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "[{\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"Everest\"}}, {\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"K2\"}}]",
+        "output": "Everest: 8849 m; K2: 8611 m",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:44:51.553661+00:00",
+        "duration_ms": 3
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "Everest: 8849 m; K2: 8611 m",
+        "output": "Stopped (timeout: exceeded 1 s). Answer using only the data collected so far.",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:44:51.554462+00:00",
+        "duration_ms": 0
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Stopped (timeout: exceeded 1 s). Answer using only the data collected so far.",
+        "output": "{\"answer\":\"Еверест вищий за K2 на 238 метрів (8849 м − 8611 м).\",\"confidence\":1.0,\"sources\":[\"get_mountain_height\"]}",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:44:52.613649+00:00",
+        "duration_ms": 1059
+      }
+    ]
+  },
+  {
+    "query": "Яка висота Евересту?",
+    "total_steps": 6,
+    "total_time_ms": 1095,
+    "stop_reason": "loop: get_mountain_height({\"mountain\": \"Everest\"}) repeated 3 times in a row",
+    "final_answer": {
+      "answer": "Висота Евересту — 8849 метрів.",
+      "confidence": 1.0,
+      "sources": [
+        "get_mountain_height"
+      ]
+    },
+    "error": null,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Яка висота Евересту?",
+        "output": "[{\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"Everest\"}}]",
+        "tool_calls": [
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "Everest"
+            }
+          }
+        ],
+        "timestamp": "2026-12-17T14:44:52.617416+00:00",
+        "duration_ms": 2
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "[{\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"Everest\"}}]",
+        "output": "Everest: 8849 m",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:44:52.620821+00:00",
+        "duration_ms": 3
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "Everest: 8849 m",
+        "output": "[{\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"Everest\"}}]",
+        "tool_calls": [
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "Everest"
+            }
+          }
+        ],
+        "timestamp": "2026-12-17T14:44:52.621954+00:00",
+        "duration_ms": 1
+      },
+      {
+        "step": 4,
+        "node": "tools",
+        "input": "[{\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"Everest\"}}]",
+        "output": "Everest: 8849 m",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:44:52.624049+00:00",
+        "duration_ms": 2
+      },
+      {
+        "step": 5,
+        "node": "agent",
+        "input": "Everest: 8849 m",
+        "output": "Stopped (loop: get_mountain_height({\"mountain\": \"Everest\"}) repeated 3 times in a row). Answer using only the data collected so far.",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:44:52.625194+00:00",
+        "duration_ms": 1
+      },
+      {
+        "step": 6,
+        "node": "formatter",
+        "input": "Stopped (loop: get_mountain_height({\"mountain\": \"Everest\"}) repeated 3 times in a row). Answer using only the data collected so far.",
+        "output": "{\"answer\":\"Висота Евересту — 8849 метрів.\",\"confidence\":1.0,\"sources\":[\"get_mountain_height\"]}",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:44:53.710876+00:00",
+        "duration_ms": 1085
+      }
+    ]
+  },
+  {
+    "query": "Яка висота Говерли?",
+    "total_steps": 4,
+    "total_time_ms": 3109,
+    "stop_reason": null,
+    "final_answer": {
+      "answer": "Висота Говерли — 2061 метр над рівнем моря.",
+      "confidence": 1.0,
+      "sources": [
+        "get_mountain_height"
+      ]
+    },
+    "error": null,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Яка висота Говерли?",
+        "output": "[{\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"Hoverla\"}}]",
+        "tool_calls": [
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "Hoverla"
+            }
+          }
+        ],
+        "timestamp": "2026-12-17T14:45:02.414598+00:00",
+        "duration_ms": 1008
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "[{\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"Hoverla\"}}]",
+        "output": "Hoverla: 2061 m",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:02.417328+00:00",
+        "duration_ms": 2
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "Hoverla: 2061 m",
+        "output": "Висота Говерли — **2061 метр над рівнем моря**.",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:03.338197+00:00",
+        "duration_ms": 920
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Висота Говерли — **2061 метр над рівнем моря**.",
+        "output": "{\"answer\":\"Висота Говерли — 2061 метр над рівнем моря.\",\"confidence\":1.0,\"sources\":[\"get_mountain_height\"]}",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:04.515191+00:00",
+        "duration_ms": 1176
+      }
+    ]
+  },
+  {
+    "query": "Які координати Токіо і яка пряма відстань від нього до Лондона?",
+    "total_steps": 4,
+    "total_time_ms": 3766,
+    "stop_reason": null,
+    "final_answer": {
+      "answer": "Токіо розташований за координатами **35.6762° пн. ш., 139.6503° сх. д.** Пряма відстань від Токіо до Лондона становить **9559 км**.",
+      "confidence": 1.0,
+      "sources": [
+        "get_city_coordinates",
+        "calculate_distance"
+      ]
+    },
+    "error": null,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Які координати Токіо і яка пряма відстань від нього до Лондона?",
+        "output": "[{\"name\": \"get_city_coordinates\", \"args\": {\"city\": \"Tokyo\"}}, {\"name\": \"calculate_distance\", \"args\": {\"city_from\": \"Tokyo\", \"city_to\": \"London\"}}]",
+        "tool_calls": [
+          {
+            "name": "get_city_coordinates",
+            "args": {
+              "city": "Tokyo"
+            }
+          },
+          {
+            "name": "calculate_distance",
+            "args": {
+              "city_from": "Tokyo",
+              "city_to": "London"
+            }
+          }
+        ],
+        "timestamp": "2026-12-17T14:45:05.803267+00:00",
+        "duration_ms": 1286
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "[{\"name\": \"get_city_coordinates\", \"args\": {\"city\": \"Tokyo\"}}, {\"name\": \"calculate_distance\", \"args\": {\"city_from\": \"Tokyo\", \"city_to\": \"London\"}}]",
+        "output": "Tokyo: lat=35.6762, lon=139.6503; Tokyo - London: 9559 km",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:05.807123+00:00",
+        "duration_ms": 3
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "Tokyo: lat=35.6762, lon=139.6503; Tokyo - London: 9559 km",
+        "output": "Токіо: **35.6762° пн. ш., 139.6503° сх. д.**\n\nПряма відстань від Токіо до Лондона — **9559 км**.",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:06.885853+00:00",
+        "duration_ms": 1078
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Токіо: **35.6762° пн. ш., 139.6503° сх. д.**\n\nПряма відстань від Токіо до Лондона — **9559 км**.",
+        "output": "{\"answer\":\"Токіо розташований за координатами **35.6762° пн. ш., 139.6503° сх. д.** Пряма відстань від Токіо до Лондона становить **9559 км**.\",\"confidence\":1.0,\"sources\":[\"get_city_coordinates\",\"calculate_distance\"]}",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:08.282766+00:00",
+        "duration_ms": 1396
+      }
+    ]
+  },
+  {
+    "query": "Що вище: Еверест чи K2, і на скільки метрів?",
+    "total_steps": 4,
+    "total_time_ms": 3973,
+    "stop_reason": null,
+    "final_answer": {
+      "answer": "Еверест вищий за K2 на **238 метрів**:\n\n- Еверест — **8849 м**\n- K2 — **8611 м**",
+      "confidence": 1.0,
+      "sources": [
+        "get_mountain_height"
+      ]
+    },
+    "error": null,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Що вище: Еверест чи K2, і на скільки метрів?",
+        "output": "[{\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"Everest\"}}, {\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"K2\"}}]",
+        "tool_calls": [
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "Everest"
+            }
+          },
+          {
+            "name": "get_mountain_height",
+            "args": {
+              "mountain": "K2"
+            }
+          }
+        ],
+        "timestamp": "2026-12-17T14:45:09.545237+00:00",
+        "duration_ms": 1261
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "[{\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"Everest\"}}, {\"name\": \"get_mountain_height\", \"args\": {\"mountain\": \"K2\"}}]",
+        "output": "Everest: 8849 m; K2: 8611 m",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:09.548783+00:00",
+        "duration_ms": 3
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "Everest: 8849 m; K2: 8611 m",
+        "output": "Еверест вищий за K2 на **238 метрів**:\n\n- Еверест — **8849 м**\n- K2 — **8611 м**",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:11.126249+00:00",
+        "duration_ms": 1577
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Еверест вищий за K2 на **238 метрів**:\n\n- Еверест — **8849 м**\n- K2 — **8611 м**",
+        "output": "{\"answer\":\"Еверест вищий за K2 на **238 метрів**:\\n\\n- Еверест — **8849 м**\\n- K2 — **8611 м**\",\"confidence\":1.0,\"sources\":[\"get_mountain_height\"]}",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:12.257474+00:00",
+        "duration_ms": 1131
+      }
+    ]
+  },
+  {
+    "query": "Яке місто ближче до Києва: Львів чи Берлін, і на скільки кілометрів?",
+    "total_steps": 4,
+    "total_time_ms": 3988,
+    "stop_reason": null,
+    "final_answer": {
+      "answer": "Львів ближче до Києва, ніж Берлін.\n\n- Київ — Львів: 468 км\n- Київ — Берлін: 1204 км\n- Різниця: 736 км\n\nОтже, Львів ближчий на 736 км.",
+      "confidence": 1.0,
+      "sources": [
+        "calculate_distance"
+      ]
+    },
+    "error": null,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Яке місто ближче до Києва: Львів чи Берлін, і на скільки кілометрів?",
+        "output": "[{\"name\": \"calculate_distance\", \"args\": {\"city_from\": \"Kyiv\", \"city_to\": \"Lviv\"}}, {\"name\": \"calculate_distance\", \"args\": {\"city_from\": \"Kyiv\", \"city_to\": \"Berlin\"}}]",
+        "tool_calls": [
+          {
+            "name": "calculate_distance",
+            "args": {
+              "city_from": "Kyiv",
+              "city_to": "Lviv"
+            }
+          },
+          {
+            "name": "calculate_distance",
+            "args": {
+              "city_from": "Kyiv",
+              "city_to": "Berlin"
+            }
+          }
+        ],
+        "timestamp": "2026-12-17T14:45:13.609888+00:00",
+        "duration_ms": 1351
+      },
+      {
+        "step": 2,
+        "node": "tools",
+        "input": "[{\"name\": \"calculate_distance\", \"args\": {\"city_from\": \"Kyiv\", \"city_to\": \"Lviv\"}}, {\"name\": \"calculate_distance\", \"args\": {\"city_from\": \"Kyiv\", \"city_to\": \"Berlin\"}}]",
+        "output": "Kyiv - Lviv: 468 km; Kyiv - Berlin: 1204 km",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:13.613317+00:00",
+        "duration_ms": 3
+      },
+      {
+        "step": 3,
+        "node": "agent",
+        "input": "Kyiv - Lviv: 468 km; Kyiv - Berlin: 1204 km",
+        "output": "Львів ближче до Києва.\n\n- Київ — Львів: **468 км**\n- Київ — Берлін: **1204 км**\n\nЛьвів ближчий на **736 км**.",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:14.655954+00:00",
+        "duration_ms": 1042
+      },
+      {
+        "step": 4,
+        "node": "formatter",
+        "input": "Львів ближче до Києва.\n\n- Київ — Львів: **468 км**\n- Київ — Берлін: **1204 км**\n\nЛьвів ближчий на **736 км**.",
+        "output": "{\"answer\":\"Львів ближче до Києва, ніж Берлін.\\n\\n- Київ — Львів: 468 км\\n- Київ — Берлін: 1204 км\\n- Різниця: 736 км\\n\\nОтже, Львів ближчий на 736 км.\",\"confidence\":1.0,\"sources\":[\"calculate_distance\"]}",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:16.247556+00:00",
+        "duration_ms": 1591
+      }
+    ]
+  },
+  {
+    "query": "Яка відстань від Києва до Атлантиди?",
+    "total_steps": 2,
+    "total_time_ms": 3297,
+    "stop_reason": null,
+    "final_answer": {
+      "answer": "Точну відстань від Києва до Атлантиди визначити неможливо, оскільки Атлантида — міфічне, а не реально локалізоване місто.",
+      "confidence": 1.0,
+      "sources": []
+    },
+    "error": null,
+    "trajectory": [
+      {
+        "step": 1,
+        "node": "agent",
+        "input": "Яка відстань від Києва до Атлантиди?",
+        "output": "Точну відстань від Києва до Атлантиди визначити неможливо, оскільки Атлантида — міфічне, а не реально локалізоване місто.",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:18.394273+00:00",
+        "duration_ms": 2145
+      },
+      {
+        "step": 2,
+        "node": "formatter",
+        "input": "Точну відстань від Києва до Атлантиди визначити неможливо, оскільки Атлантида — міфічне, а не реально локалізоване місто.",
+        "output": "{\"answer\":\"Точну відстань від Києва до Атлантиди визначити неможливо, оскільки Атлантида — міфічне, а не реально локалізоване місто.\",\"confidence\":1.0,\"sources\":[]}",
+        "tool_calls": [],
+        "timestamp": "2026-12-17T14:45:19.546229+00:00",
+        "duration_ms": 1151
+      }
+    ]
+  }
+]
