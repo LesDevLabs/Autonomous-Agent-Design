@@ -1,0 +1,9 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "react": "./studio.py:react_app",
+    "plan": "./studio.py:plan_app",
+    "hitl": "./studio.py:hitl_app"
+  },
+  "env": "../.env"
+}

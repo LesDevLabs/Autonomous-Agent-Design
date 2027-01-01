@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Agent",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/${input:homework}/main.py",
+      "args": ["${input:demo}"],
+      "cwd": "${workspaceFolder}/${input:homework}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "LangGraph Studio: HM4",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "langgraph_cli",
+      "args": ["dev", "--no-reload"],
+      "cwd": "${workspaceFolder}/HM4",
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "homework",
+      "type": "pickString",
+      "description": "Homework",
+      "options": ["HM4", "HM3"],
+      "default": "HM4"
+    },
+    {
+      "id": "demo",
+      "type": "pickString",
+      "description": "Demo",
+      "options": ["react", "plan", "checkpoint", "hitl"],
+      "default": "react"
+    }
+  ]
+}

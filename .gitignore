@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LangGraph: стан локального сервера і checkpointer
+.langgraph_api/
+agent_state.db*
+
+_to_delete/
