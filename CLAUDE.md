@@ -8,9 +8,9 @@ until then it may be outdated.
 
 All `HM*` go to one GitHub repository. `.venv`, `.env`, `.env.example`, `requirements.txt`, `.gitignore`
 and `.vscode/` are shared and live only in this folder, never inside an `HM*`. For a new `HM*`, add it to
-the `homework` list in `.vscode/launch.json` and point `python.testing.cwd` and
-`python.analysis.extraPaths` in `.vscode/settings.json` at it. With a
-`langgraph.json`, add a Studio configuration too.
+the `homework` list in `.vscode/launch.json` and point `python.testing.cwd` in
+`.vscode/settings.json` at it. Studio needs
+`langgraph.json` and `studio.py` in the `HM*`, as in `HM4`.
 
 ## Environment
 
