@@ -1,8 +1,15 @@
 {
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
   "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportArgumentType": "none",
+    "reportAttributeAccessIssue": "none",
+    "reportInvalidTypeForm": "none"
+  },
   "python.testing.pytestEnabled": true,
   "python.testing.cwd": "${workspaceFolder}/HM4",
+  "editor.unicodeHighlight.includeStrings": false,
+  "editor.unicodeHighlight.includeComments": false,
   "editor.formatOnSave": true,
   "notebook.formatOnSave.enabled": true,
   "[python]": {
