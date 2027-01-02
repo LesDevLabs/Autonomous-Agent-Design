@@ -6,15 +6,12 @@ from uuid import uuid4
 from geo_agent.hitl import hitl_graph
 from geo_agent.plan_execute import plan_graph
 from geo_agent.react import run_react
-from langchain_core.globals import set_debug
 from langchain_core.messages import HumanMessage, ToolMessage
 from langgraph.checkpoint.sqlite import SqliteSaver
 
-set_debug(False)
-
 DB_PATH = "agent_state.db"
 
-
+ 
 def demo_react():
     queries = [
         "Що вище: Еверест чи K2, і на скільки метрів?",
